@@ -1,20 +1,15 @@
 import 'package:flutter/material.dart';
+import 'streakhome.dart';
+void main() => runApp(const StreakApp());
 
-void main() {
-  runApp(const MainApp());
-}
-
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
-
+class StreakApp extends StatelessWidget {
+  const StreakApp({super.key});
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(
-        body: Center(
-          child: Text('Hello World!'),
-        ),
-      ),
+    return MaterialApp(
+      title: 'Streak',
+      theme: ThemeData(useMaterial3: true, colorSchemeSeed: Colors.indigo),
+      home: const StreakHome(),
     );
   }
 }
