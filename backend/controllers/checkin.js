@@ -1,8 +1,18 @@
 import { store } from '../store/store.js';
 import { todayStr, computeCurrentStreak } from '../utils/utils.js';
 
+const ENV = (process.env.NODE_ENV || 'development').toLowerCase();
+const isProd = ENV === 'production';
+
 export const checkinController = (req, res) => {
-  const today = req.body.timestamp ? req.body.timestamp : todayStr();
+  var today = "";
+  if(isProd) {
+    today = todayStr();
+  }
+  else {
+    today = req.body.timestamp ? req.body.timestamp : todayStr();
+  }
+  
   const already = store.checkedDays.has(today);
 
   if (!already) {

@@ -12,16 +12,16 @@ For hot reloading
     npm run start-devel
 ```
 
-POST request to `/check-in` can take in a timestamp optionally:
+For demo purposes, POST request to `/check-in` can take in a date optionally. If date is not provided in the request body, then current date in UTC is used. In production, users should not be able to manually provide a date.
 
-On Windows PowerShell
+On Windows PowerShell:
 ```powershell
     Invoke-WebRequest -Uri "http://localhost:3000/check-in" `
     -Method POST `
     -ContentType "application/json" `
     -Body '{"timestamp":"2025-08-27"}'
 ```
-On Linux Bash with curl
+On Linux Bash with curl:
 ```bash
     curl -X POST "http://localhost:3000/check-in" \
   -H "Content-Type: application/json" \
