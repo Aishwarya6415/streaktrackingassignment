@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'streakhome.dart';
+import 'screens/streak_home.dart';
 void main() => runApp(const StreakApp());
 
 class StreakApp extends StatelessWidget {
